@@ -10,17 +10,20 @@ describe('Portfolio App', () => {
     document.documentElement.classList.add('dark');
   });
 
-  it('renders Miguel Canalejas profile in Spanish without filler projects', () => {
+  it('renders Miguel Canalejas profile with Ericsson client, durations, and TFG link', () => {
     render(<App />);
 
     expect(screen.getByRole('heading', { name: 'Miguel Canalejas de la Cruz' })).toBeInTheDocument();
     expect(screen.getByText('Mi día a día en ingeniería')).toBeInTheDocument();
     expect(screen.getByText('Capgemini Engineering')).toBeInTheDocument();
+    expect(screen.getByText('Proyecto en Ericsson')).toBeInTheDocument();
+    expect(screen.getByText('3 años 4 meses')).toBeInTheDocument();
+    expect(screen.getByText('2 años 4 meses')).toBeInTheDocument();
     expect(
       screen.getByText('Microsoft Certified: Azure Fundamentals (AZ-900)')
     ).toBeInTheDocument();
-    expect(screen.getByText('No todo es YAML y terminales')).toBeInTheDocument();
 
+    expect(screen.queryByText(/No todo es YAML/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/lurkloot/i)).not.toBeInTheDocument();
 
     const linkedInLinks = screen.getAllByRole('link', { name: /LinkedIn/i });
@@ -42,7 +45,8 @@ describe('Portfolio App', () => {
     await user.click(screen.getByRole('button', { name: /Cambiar idioma a inglés/i }));
 
     expect(screen.getByText('Where I’ve worked')).toBeInTheDocument();
-    expect(screen.getByText('Not everything is YAML and terminals')).toBeInTheDocument();
+    expect(screen.getByText('Ericsson Project')).toBeInTheDocument();
+    expect(screen.getByText('3 yrs 4 mos')).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('en');
   });
 
@@ -70,20 +74,5 @@ describe('Portfolio App', () => {
 
     await user.click(screen.getByRole('tab', { name: 'off-duty' }));
     expect(screen.getByText('Cuando cierro el portátil')).toBeInTheDocument();
-  });
-
-  it('supports the interactive Minecraft block mining easter egg', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    const mineButton = screen.getByRole('button', { name: /Pica el bloque/i });
-    await user.click(mineButton);
-    await user.click(mineButton);
-    await user.click(mineButton);
-
-    expect(screen.getByText(/Diamante encontrado/i)).toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: /Poner otro bloque/i }));
-    expect(screen.queryByText(/Diamante encontrado/i)).not.toBeInTheDocument();
   });
 });

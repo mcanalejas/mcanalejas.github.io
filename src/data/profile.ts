@@ -5,6 +5,7 @@ export interface ExperienceItem {
   client?: string;
   role: string;
   period: string;
+  duration: string;
   location: string;
   highlights: string[];
   tags: string[];
@@ -40,44 +41,11 @@ export interface SystemTab {
   footerNote: string;
 }
 
-export interface OffDutyContent {
-  eyebrow: string;
-  title: string;
-  subtitle: string;
-  minecraft: {
-    badge: string;
-    title: string;
-    description: string;
-    prompt: string;
-    hitsLeft: (remaining: number) => string;
-    mined: string;
-    reset: string;
-  };
-  marvel: {
-    badge: string;
-    title: string;
-    description: string;
-    snapButton: string;
-    snappedText: string;
-    restoredText: string;
-  };
-  padel: {
-    badge: string;
-    title: string;
-    description: string;
-    weekdayLabel: string;
-    weekendLabel: string;
-    weekdayStatus: string;
-    weekendStatus: string;
-  };
-}
-
 export interface ProfileContent {
   nav: {
     expertise: string;
     experience: string;
     stack: string;
-    offDuty: string;
     contact: string;
   };
   hero: {
@@ -123,7 +91,6 @@ export interface ProfileContent {
       items: EducationItem[];
     };
   };
-  offDuty: OffDutyContent;
   footer: {
     eyebrow: string;
     title: string;
@@ -149,7 +116,6 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
       expertise: 'Qué hago',
       experience: 'Experiencia',
       stack: 'Stack & Estudios',
-      offDuty: 'Fuera del teclado',
       contact: 'Contacto',
     },
     hero: {
@@ -275,8 +241,10 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
       items: [
         {
           company: 'Capgemini Engineering',
+          client: 'Proyecto en Ericsson',
           role: 'Software Engineer',
           period: 'Sept. 2023 – Actualidad',
+          duration: '3 años 4 meses',
           location: 'Madrid · En remoto',
           current: true,
           highlights: [
@@ -292,6 +260,7 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
           client: 'Proyecto en Telefónica',
           role: 'Consultor Junior · Software & Cloud',
           period: 'Jun. 2021 – Sept. 2023',
+          duration: '2 años 4 meses',
           location: 'Madrid',
           highlights: [
             'Desarrollo, despliegue y mantenimiento de microservicios y APIs REST en Java y Python para aplicaciones full-stack.',
@@ -304,6 +273,7 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
           company: 'DPMO 4.0',
           role: 'Desarrollador Web',
           period: 'Sept. 2020 – Dic. 2020',
+          duration: '4 meses',
           location: 'Madrid',
           highlights: [
             'Desarrollo de interfaz completa en React (frontend y backend) para una solución SaaS B2B.',
@@ -315,6 +285,7 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
           company: 'Cohaerentis',
           role: 'Soporte Técnico & Web',
           period: 'Mar. 2018 – Jun. 2018',
+          duration: '4 meses',
           location: 'Madrid',
           highlights: [
             'Desarrollo y mantenimiento de landing pages y sitios WordPress, administración de servidores, bases de datos MySQL y G Suite.',
@@ -373,44 +344,8 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
         ],
       },
     },
-    offDuty: {
-      eyebrow: '04 // Fuera del teclado',
-      title: 'No todo es YAML y terminales',
-      subtitle:
-        'Un poco de lo que me gusta cuando apago el monitor (y alguna pequeña chorradilla interactiva para que no sea todo tan serio).',
-      minecraft: {
-        badge: 'Gaming · Sandbox',
-        title: 'Minecraft',
-        description:
-          'Fan de perder la noción del tiempo en survival y cacharrear con redstone. Al final, automatizar procesos en Python no es tan distinto.',
-        prompt: 'Pica el bloque (3 clics)',
-        hitsLeft: (remaining) =>
-          remaining === 1 ? '¡1 toque más!' : `Quedan ${remaining} toques...`,
-        mined: '💎 ¡Diamante encontrado! +7 XP',
-        reset: 'Poner otro bloque',
-      },
-      marvel: {
-        badge: 'Cine & Cómics',
-        title: 'Marvel',
-        description:
-          'Muy fan del MCU y de las buenas historias de superhéroes (y sí, el avatar de GitHub delata que también cae algo de Star Wars).',
-        snapButton: 'Chasquido',
-        snappedText: 'Mr. Stark, I don’t feel so good...',
-        restoredText: 'I can do this all day.',
-      },
-      padel: {
-        badge: 'Deporte · Madrid',
-        title: 'Pádel',
-        description:
-          'Mi mejor forma de desconectar después de pasar el día delante de la pantalla: pista, buen partido y unas risas con amigos.',
-        weekdayLabel: 'Entre semana',
-        weekendLabel: 'Modo finde',
-        weekdayStatus: 'Teclado, K8s y café',
-        weekendStatus: 'Pista reservada · Bandeja y víbora',
-      },
-    },
     footer: {
-      eyebrow: '05 // Contacto',
+      eyebrow: '04 // Contacto',
       title: '¿Te pasas a saludar?',
       subtitle:
         'Si quieres conectar, charlar sobre Kubernetes, Python, IA o simplemente cotillear un rato, me encuentras fácil por LinkedIn o por correo.',
@@ -424,7 +359,6 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
       expertise: 'What I do',
       experience: 'Experience',
       stack: 'Stack & Education',
-      offDuty: 'Off the clock',
       contact: 'Contact',
     },
     hero: {
@@ -550,8 +484,10 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
       items: [
         {
           company: 'Capgemini Engineering',
+          client: 'Ericsson Project',
           role: 'Software Engineer',
           period: 'Sep 2023 – Present',
+          duration: '3 yrs 4 mos',
           location: 'Madrid · Remote',
           current: true,
           highlights: [
@@ -567,6 +503,7 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
           client: 'Telefónica Project',
           role: 'Junior Consultant · Software & Cloud',
           period: 'Jun 2021 – Sep 2023',
+          duration: '2 yrs 4 mos',
           location: 'Madrid',
           highlights: [
             'Built, deployed, and maintained Java and Python microservices and REST APIs for full-stack applications.',
@@ -579,6 +516,7 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
           company: 'DPMO 4.0',
           role: 'Web Developer',
           period: 'Sep 2020 – Dec 2020',
+          duration: '4 mos',
           location: 'Madrid',
           highlights: [
             'Developed a full React interface (frontend and backend) for a B2B SaaS platform.',
@@ -590,6 +528,7 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
           company: 'Cohaerentis',
           role: 'Technical Support & Web',
           period: 'Mar 2018 – Jun 2018',
+          duration: '4 mos',
           location: 'Madrid',
           highlights: [
             'Designed and maintained landing pages and WordPress sites, server maintenance, MySQL databases, and G Suite administration.',
@@ -648,44 +587,8 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
         ],
       },
     },
-    offDuty: {
-      eyebrow: '04 // Off the clock',
-      title: 'Not everything is YAML and terminals',
-      subtitle:
-        'A few things I enjoy when the screen goes off—plus a couple of small interactive easter eggs just for fun.',
-      minecraft: {
-        badge: 'Gaming · Sandbox',
-        title: 'Minecraft',
-        description:
-          'Big fan of losing track of time in survival worlds and tinkering with redstone. Automating workflows in Python honestly feels pretty similar.',
-        prompt: 'Mine the block (3 clicks)',
-        hitsLeft: (remaining) =>
-          remaining === 1 ? '1 hit left!' : `${remaining} hits left...`,
-        mined: '💎 Diamond found! +7 XP',
-        reset: 'Place another block',
-      },
-      marvel: {
-        badge: 'Movies & Comics',
-        title: 'Marvel',
-        description:
-          'Long-time MCU and superhero fan (and yes, my GitHub avatar gives away a soft spot for Star Wars too).',
-        snapButton: 'Snap',
-        snappedText: 'Mr. Stark, I don’t feel so good...',
-        restoredText: 'I can do this all day.',
-      },
-      padel: {
-        badge: 'Sport · Madrid',
-        title: 'Padel',
-        description:
-          'My favorite way to unplug after a full day at the keyboard: court time, a good match, and laughs with friends.',
-        weekdayLabel: 'Weekdays',
-        weekendLabel: 'Weekend mode',
-        weekdayStatus: 'Keyboard, K8s & coffee',
-        weekendStatus: 'Court booked · Ready to play',
-      },
-    },
     footer: {
-      eyebrow: '05 // Contact',
+      eyebrow: '04 // Contact',
       title: 'Feel free to say hi',
       subtitle:
         'If you stopped by to check out my background, chat about Kubernetes, Python, or AI, or just connect, you can find me on LinkedIn or drop me an email.',
