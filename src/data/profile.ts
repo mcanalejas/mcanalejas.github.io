@@ -32,13 +32,10 @@ export interface EducationItem {
   };
 }
 
-export interface SystemTab {
-  id: 'k8s' | 'python' | 'telecom' | 'offduty';
+export interface ProfileSummaryItem {
+  icon: 'briefcase' | 'code' | 'cloud' | 'award' | 'map' | 'globe';
   label: string;
-  title: string;
-  status: string;
-  lines: { key: string; value: string; accent?: 'sky' | 'emerald' | 'amber' }[];
-  footerNote: string;
+  value: string;
 }
 
 export interface ProfileContent {
@@ -59,7 +56,8 @@ export interface ProfileContent {
     ctaCopyEmail: string;
     ctaCopied: string;
     metrics: { label: string; value: string }[];
-    systemTabs: SystemTab[];
+    summaryCardTitle: string;
+    summaryItems: ProfileSummaryItem[];
   };
   expertise: {
     eyebrow: string;
@@ -113,7 +111,7 @@ export const LINKS = {
 export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
   es: {
     nav: {
-      expertise: 'Qué hago',
+      expertise: 'Especialidades',
       experience: 'Experiencia',
       stack: 'Stack & Estudios',
       contact: 'Contacto',
@@ -122,78 +120,52 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
       status: 'Madrid, España · Remoto',
       eyebrow: 'Software Engineer · Automation, Cloud & Telecom',
       headline: 'Miguel Canalejas de la Cruz',
-      subheadline: 'Automatización, Kubernetes multi-clúster y testing en sistemas críticos.',
+      subheadline: 'Automatización, testing en redes Core 4G/5G y entornos Kubernetes.',
       summary:
-        'Llevo más de 5 años desarrollando en Python y Java, montando automatizaciones, validando redes Core 4G/5G y peleándome a gusto con Kubernetes, Helm y CI/CD. En mi día a día también integro asistentes de IA y flujos con subagentes para currar más rápido y mejor.',
+        'Ingeniero de software con más de 5 años de experiencia desarrollando en Python y Java. Especializado en automatización de pruebas y tooling interno, operación de entornos multi-clúster con Kubernetes/Helm, pipelines CI/CD e integración práctica de herramientas de IA en el ciclo de desarrollo.',
       ctaLinkedIn: 'LinkedIn',
       ctaGitHub: 'GitHub',
       ctaCopyEmail: 'Copiar email',
       ctaCopied: 'Email copiado',
       metrics: [
-        { value: '5+ años', label: 'Experiencia en tech' },
+        { value: '5+ años', label: 'Experiencia profesional' },
         { value: '4G / 5G', label: 'Core Network & Testing' },
         { value: 'AZ-900', label: 'Microsoft Azure Certified' },
       ],
-      systemTabs: [
+      summaryCardTitle: 'Resumen técnico',
+      summaryItems: [
         {
-          id: 'k8s',
-          label: 'k8s-topology',
-          title: 'Entorno Multi-clúster & Geo-redundancia',
-          status: 'HEALTHY · 3 CLUSTERS',
-          lines: [
-            { key: 'control-plane', value: 'execution-cluster (Helm + Python runners)', accent: 'sky' },
-            { key: 'prod-clusters', value: 'geo-redundant active/standby topologies', accent: 'emerald' },
-            { key: 'platforms', value: 'Kubernetes · Helm · AKS · OpenShift' },
-            { key: 'ci/cd', value: 'Jenkins · GitHub Actions · Zero-downtime checks' },
-          ],
-          footerNote: 'Despliegue reproducible y pruebas en escenarios reales de alta disponibilidad.',
+          icon: 'briefcase',
+          label: 'Rol actual',
+          value: 'Software Engineer · Capgemini Engineering (Ericsson)',
         },
         {
-          id: 'python',
-          label: 'python-ops',
-          title: 'Tooling Interno & Ejecución Autónoma',
-          status: 'AUTOMATED · ZERO-TOUCH',
-          lines: [
-            { key: 'engine', value: 'Python CLI & workflow orchestrators', accent: 'sky' },
-            { key: 'runbooks', value: 'Doc-driven procedure parser → autonomous exec', accent: 'emerald' },
-            { key: 'ai-workflows', value: 'AI assistants + subagents for dev & troubleshooting' },
-            { key: 'impact', value: 'Menos tareas manuales repetitivas, más foco en ingeniería' },
-          ],
-          footerNote: 'Convertir documentación técnica en ejecución fiable y repetible.',
+          icon: 'code',
+          label: 'Lenguajes principales',
+          value: 'Python, Java, TypeScript / JavaScript, SQL',
         },
         {
-          id: 'telecom',
-          label: 'core-4g5g',
-          title: 'Validación de Core Network (Java)',
-          status: 'SUITE READY · STRESS & HA',
-          lines: [
-            { key: 'runtime', value: 'Java test automation & simulation logic', accent: 'sky' },
-            { key: 'scenarios', value: 'Stress · Fault tolerance · Live upgrades', accent: 'emerald' },
-            { key: 'resilience', value: 'Failover & geo-redundancy validation' },
-            { key: 'domain', value: 'Telecom Core 4G/5G · Capgemini Engineering' },
-          ],
-          footerNote: 'Cobertura automatizada sobre componentes críticos en condiciones de alta exigencia.',
+          icon: 'cloud',
+          label: 'Cloud & DevOps',
+          value: 'Kubernetes, Helm, Docker, AKS, OpenShift, Jenkins, GitHub Actions',
         },
         {
-          id: 'offduty',
-          label: 'off-duty',
-          title: 'Cuando cierro el portátil',
-          status: 'AFK · RECHARGING',
-          lines: [
-            { key: 'gaming', value: 'Minecraft (redstone, survival y construir sin prisa)', accent: 'emerald' },
-            { key: 'fandom', value: 'Marvel / MCU & Star Wars (equipo Mando)', accent: 'sky' },
-            { key: 'sport', value: 'Pádel por Madrid para desconectar del teclado', accent: 'amber' },
-            { key: 'vibe', value: 'Sin humo · Curiosidad técnica y buen rollo' },
-          ],
-          footerNote: 'Al final, montar pipelines de CI/CD no es tan distinto a hacer una granja de redstone.',
+          icon: 'award',
+          label: 'Certificación',
+          value: 'Microsoft Certified: Azure Fundamentals (AZ-900)',
+        },
+        {
+          icon: 'map',
+          label: 'Ubicación',
+          value: 'Madrid, España · Modalidad remota',
         },
       ],
     },
     expertise: {
-      eyebrow: '01 // Qué hago',
-      title: 'Mi día a día en ingeniería',
+      eyebrow: '01 // Especialidades',
+      title: 'Áreas de experiencia',
       subtitle:
-        'Me muevo cómodo entre automatizar tareas pesadas, levantar entornos cloud y asegurar que lo crítico aguanta cuando toca.',
+        'Desarrollo de software orientado a automatización, validación de sistemas distribuidos e infraestructura cloud.',
       items: [
         {
           id: 'core-network',
@@ -208,9 +180,9 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
           id: 'python-tooling',
           index: '02',
           icon: 'terminal',
-          title: 'Python Tooling & Ops Autónomas',
+          title: 'Python Tooling & Automatización',
           description:
-            'Diseño de herramientas internas en Python para automatizar procesos operativos, incluyendo soluciones capaces de interpretar documentación técnica y ejecutarla de forma autónoma.',
+            'Diseño y desarrollo de herramientas internas en Python para automatizar procesos operativos, incluyendo soluciones capaces de interpretar procedimientos técnicos y ejecutarlos de forma autónoma.',
           tags: ['Python', 'CLI Tooling', 'Automation', 'Linux'],
         },
         {
@@ -219,24 +191,24 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
           icon: 'cloud',
           title: 'Kubernetes Multi-clúster & CI/CD',
           description:
-            'Despliegue y administración de microservicios con Helm, AKS y OpenShift en topologías distribuidas, junto con pipelines de integración y entrega continua.',
+            'Despliegue y administración de microservicios con Helm, AKS y OpenShift en topologías distribuidas, junto con flujos de integración y entrega continua.',
           tags: ['Kubernetes', 'Helm', 'AKS / OpenShift', 'Jenkins', 'GitHub Actions'],
         },
         {
           id: 'ai-engineering',
           index: '04',
           icon: 'sparkles',
-          title: 'Ingeniería Asistida por IA',
+          title: 'IA aplicada al desarrollo',
           description:
-            'Uso diario de asistentes de IA y flujos basados en subagentes dentro del ciclo de desarrollo para acelerar entregas, mejorar el troubleshooting y automatizar tareas de ingeniería.',
+            'Integración de asistentes de IA y flujos basados en subagentes en el ciclo de desarrollo para acelerar entregas, mejorar el diagnóstico técnico y automatizar tareas de ingeniería.',
           tags: ['AI Workflows', 'Subagents', 'Copilot', 'DevEx'],
         },
       ],
     },
     experience: {
       eyebrow: '02 // Trayectoria',
-      title: 'Dónde he trabajado',
-      subtitle: 'Desde mis inicios en desarrollo web hasta automatización, entornos cloud y telecomunicaciones.',
+      title: 'Experiencia profesional',
+      subtitle: 'Evolución desde desarrollo web hasta automatización, entornos cloud y telecomunicaciones.',
       currentLabel: 'Actualidad',
       items: [
         {
@@ -248,10 +220,10 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
           location: 'Madrid · En remoto',
           current: true,
           highlights: [
-            'Automatización de Core Network en Java: casos de prueba y simulación de estrés, tolerancia a fallos, geo-redundancia y actualizaciones en caliente.',
-            'Tooling interno en Python: desarrollo de una solución capaz de interpretar procedimientos definidos en documentación técnica y ejecutarlos autónomamente.',
-            'Entornos multi-clúster con Kubernetes y Helm: clúster de control para ejecución de herramientas y múltiples clústeres de producto en geo-redundancia real.',
-            'Adopción diaria de asistentes de IA y flujos con subagentes para acelerar desarrollo, diagnóstico y automatización de ingeniería.',
+            'Automatización de Core Network en Java: desarrollo y mantenimiento de casos de prueba y lógica de simulación para estrés, tolerancia a fallos, geo-redundancia y actualizaciones en caliente.',
+            'Tooling interno en Python: creación de una herramienta capaz de interpretar procedimientos definidos en documentación técnica y ejecutarlos de forma autónoma.',
+            'Entornos multi-clúster con Kubernetes y Helm: gestión de un clúster de control para ejecución de herramientas y múltiples clústeres de producto en geo-redundancia real.',
+            'Integración diaria de asistentes de IA y arquitecturas con subagentes para acelerar el desarrollo, el troubleshooting y la automatización.',
           ],
           tags: ['Java', 'Python', 'Kubernetes', 'Helm', '4G/5G', 'AI Agents'],
         },
@@ -264,8 +236,8 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
           location: 'Madrid',
           highlights: [
             'Desarrollo, despliegue y mantenimiento de microservicios y APIs REST en Java y Python para aplicaciones full-stack.',
-            'Diseño e implementación de flujos CI/CD con Jenkins y GitHub Actions.',
-            'Operación y mantenimiento de cargas de trabajo en Kubernetes sobre Azure Kubernetes Service (AKS) y OpenShift.',
+            'Diseño e implementación de pipelines CI/CD con Jenkins y GitHub Actions.',
+            'Despliegue, configuración y mantenimiento de cargas de trabajo en Kubernetes sobre Azure Kubernetes Service (AKS) y OpenShift.',
           ],
           tags: ['Java', 'Python', 'REST APIs', 'Jenkins', 'GitHub Actions', 'AKS', 'OpenShift'],
         },
@@ -277,7 +249,7 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
           location: 'Madrid',
           highlights: [
             'Desarrollo de interfaz completa en React (frontend y backend) para una solución SaaS B2B.',
-            'Implementación de interfaz cliente en Android para gestión de cuentas de usuario y control de versiones con GitLab.',
+            'Desarrollo de una interfaz cliente en Android para gestión de cuentas de usuario y control de versiones con GitLab.',
           ],
           tags: ['React', 'JavaScript', 'CSS', 'Android', 'GitLab'],
         },
@@ -297,7 +269,7 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
     stack: {
       eyebrow: '03 // Stack & Estudios',
       title: 'Tecnologías, certificación y formación',
-      subtitle: 'Las herramientas con las que trabajo habitualmente y mi formación técnica.',
+      subtitle: 'Tecnologías utilizadas en entorno profesional y formación académica.',
       categories: [
         {
           name: 'Lenguajes',
@@ -330,7 +302,7 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
             degree: 'CFGS · Desarrollo de Aplicaciones Multiplataforma (DAM)',
             school: 'IES Francisco de Goya',
             period: '2018 – 2020',
-            note: 'TFG (Nota: 10) — Webapp de gestión de asistencia en React y Node.js',
+            note: 'TFG (Nota: 10) — Aplicación web de gestión de asistencia en React y Node.js',
             link: {
               label: 'Ver TFG en GitHub',
               href: LINKS.tfgRepo,
@@ -346,17 +318,17 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
     },
     footer: {
       eyebrow: '04 // Contacto',
-      title: '¿Te pasas a saludar?',
+      title: 'Contacto',
       subtitle:
-        'Si quieres conectar, charlar sobre Kubernetes, Python, IA o simplemente cotillear un rato, me encuentras fácil por LinkedIn o por correo.',
+        'Puedes encontrarme en LinkedIn, GitHub o escribirme directamente por correo electrónico.',
       copyEmail: 'Copiar email',
       copied: 'Copiado al portapapeles',
-      tagline: 'Hecho con React, TypeScript y GitHub Actions · This is the way.',
+      tagline: 'React · TypeScript · Tailwind CSS · GitHub Pages',
     },
   },
   en: {
     nav: {
-      expertise: 'What I do',
+      expertise: 'Expertise',
       experience: 'Experience',
       stack: 'Stack & Education',
       contact: 'Contact',
@@ -365,78 +337,52 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
       status: 'Madrid, Spain · Remote',
       eyebrow: 'Software Engineer · Automation, Cloud & Telecom',
       headline: 'Miguel Canalejas de la Cruz',
-      subheadline: 'Automation, multi-cluster Kubernetes, and test engineering for mission-critical systems.',
+      subheadline: 'Automation, 4G/5G Core Network testing, and Kubernetes environments.',
       summary:
-        '5+ years building software with Python and Java—automating operational workflows, validating 4G/5G Core Networks, and running cloud workloads on Kubernetes, Helm, and CI/CD. I also use AI assistants and subagent workflows daily to ship faster and troubleshoot smarter.',
+        'Software Engineer with 5+ years of experience building with Python and Java. Focused on test automation, internal tooling, multi-cluster Kubernetes/Helm operations, CI/CD pipelines, and practical AI integration in the software development lifecycle.',
       ctaLinkedIn: 'LinkedIn',
       ctaGitHub: 'GitHub',
       ctaCopyEmail: 'Copy email',
       ctaCopied: 'Email copied',
       metrics: [
-        { value: '5+ years', label: 'Tech experience' },
+        { value: '5+ years', label: 'Professional experience' },
         { value: '4G / 5G', label: 'Core Network & Testing' },
         { value: 'AZ-900', label: 'Microsoft Azure Certified' },
       ],
-      systemTabs: [
+      summaryCardTitle: 'Technical summary',
+      summaryItems: [
         {
-          id: 'k8s',
-          label: 'k8s-topology',
-          title: 'Multi-cluster & Geo-redundancy',
-          status: 'HEALTHY · 3 CLUSTERS',
-          lines: [
-            { key: 'control-plane', value: 'execution-cluster (Helm + Python runners)', accent: 'sky' },
-            { key: 'prod-clusters', value: 'geo-redundant active/standby topologies', accent: 'emerald' },
-            { key: 'platforms', value: 'Kubernetes · Helm · AKS · OpenShift' },
-            { key: 'ci/cd', value: 'Jenkins · GitHub Actions · Zero-downtime checks' },
-          ],
-          footerNote: 'Reproducible deployments and validation across real high-availability topologies.',
+          icon: 'briefcase',
+          label: 'Current role',
+          value: 'Software Engineer · Capgemini Engineering (Ericsson)',
         },
         {
-          id: 'python',
-          label: 'python-ops',
-          title: 'Internal Tooling & Autonomous Execution',
-          status: 'AUTOMATED · ZERO-TOUCH',
-          lines: [
-            { key: 'engine', value: 'Python CLI & workflow orchestrators', accent: 'sky' },
-            { key: 'runbooks', value: 'Doc-driven procedure parser → autonomous exec', accent: 'emerald' },
-            { key: 'ai-workflows', value: 'AI assistants + subagents for dev & troubleshooting' },
-            { key: 'impact', value: 'Less repetitive manual work, more focus on engineering' },
-          ],
-          footerNote: 'Turning technical documentation into reliable, repeatable automated runs.',
+          icon: 'code',
+          label: 'Core languages',
+          value: 'Python, Java, TypeScript / JavaScript, SQL',
         },
         {
-          id: 'telecom',
-          label: 'core-4g5g',
-          title: 'Core Network Validation (Java)',
-          status: 'SUITE READY · STRESS & HA',
-          lines: [
-            { key: 'runtime', value: 'Java test automation & simulation logic', accent: 'sky' },
-            { key: 'scenarios', value: 'Stress · Fault tolerance · Live upgrades', accent: 'emerald' },
-            { key: 'resilience', value: 'Failover & geo-redundancy validation' },
-            { key: 'domain', value: 'Telecom Core 4G/5G · Capgemini Engineering' },
-          ],
-          footerNote: 'Automated coverage on critical network components under demanding conditions.',
+          icon: 'cloud',
+          label: 'Cloud & DevOps',
+          value: 'Kubernetes, Helm, Docker, AKS, OpenShift, Jenkins, GitHub Actions',
         },
         {
-          id: 'offduty',
-          label: 'off-duty',
-          title: 'When the laptop closes',
-          status: 'AFK · RECHARGING',
-          lines: [
-            { key: 'gaming', value: 'Minecraft (redstone, survival & unhurried building)', accent: 'emerald' },
-            { key: 'fandom', value: 'Marvel / MCU & Star Wars (Team Mando)', accent: 'sky' },
-            { key: 'sport', value: 'Padel in Madrid to unplug from the screen', accent: 'amber' },
-            { key: 'vibe', value: 'No fluff · Curious builder & good energy' },
-          ],
-          footerNote: 'Honestly, wiring CI/CD pipelines feels pretty close to building a redstone farm.',
+          icon: 'award',
+          label: 'Certification',
+          value: 'Microsoft Certified: Azure Fundamentals (AZ-900)',
+        },
+        {
+          icon: 'map',
+          label: 'Location',
+          value: 'Madrid, Spain · Remote',
         },
       ],
     },
     expertise: {
-      eyebrow: '01 // What I do',
-      title: 'Day-to-day engineering',
+      eyebrow: '01 // Expertise',
+      title: 'Core areas',
       subtitle:
-        'Most at home automating tedious ops, running cloud-native setups, and making sure critical systems hold up under pressure.',
+        'Software engineering focused on automation, validation of distributed systems, and cloud infrastructure.',
       items: [
         {
           id: 'core-network',
@@ -451,9 +397,9 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
           id: 'python-tooling',
           index: '02',
           icon: 'terminal',
-          title: 'Python Tooling & Autonomous Ops',
+          title: 'Python Tooling & Automation',
           description:
-            'Designing internal Python tools that automate operational procedures, including engines that parse technical documentation and execute steps autonomously.',
+            'Designing internal Python tools that automate operational procedures, including solutions capable of parsing technical documentation and executing steps autonomously.',
           tags: ['Python', 'CLI Tooling', 'Automation', 'Linux'],
         },
         {
@@ -471,15 +417,15 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
           icon: 'sparkles',
           title: 'AI-Assisted Engineering',
           description:
-            'Hands-on integration of AI coding assistants and subagent architectures into the SDLC to speed up delivery, troubleshooting, and engineering automation.',
+            'Integrating AI assistants and subagent workflows into the SDLC to accelerate delivery, improve troubleshooting, and automate engineering tasks.',
           tags: ['AI Workflows', 'Subagents', 'Copilot', 'DevEx'],
         },
       ],
     },
     experience: {
       eyebrow: '02 // Career',
-      title: 'Where I’ve worked',
-      subtitle: 'From web development early on into automation, cloud infrastructure, and telecom engineering.',
+      title: 'Professional experience',
+      subtitle: 'Progression from web development into automation, cloud infrastructure, and telecom engineering.',
       currentLabel: 'Present',
       items: [
         {
@@ -540,7 +486,7 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
     stack: {
       eyebrow: '03 // Stack & Education',
       title: 'Technologies, certification & education',
-      subtitle: 'The tools I work with regularly alongside my technical background.',
+      subtitle: 'Tools used in production environments alongside academic background.',
       categories: [
         {
           name: 'Languages',
@@ -573,7 +519,7 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
             degree: 'Higher Technician in Multiplatform Application Development (DAM)',
             school: 'IES Francisco de Goya',
             period: '2018 – 2020',
-            note: 'Capstone Project (Grade: 10/10) — Attendance web app in React & Node.js',
+            note: 'Capstone Project (Grade: 10/10) — Attendance web application in React & Node.js',
             link: {
               label: 'View capstone on GitHub',
               href: LINKS.tfgRepo,
@@ -589,12 +535,11 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
     },
     footer: {
       eyebrow: '04 // Contact',
-      title: 'Feel free to say hi',
-      subtitle:
-        'If you stopped by to check out my background, chat about Kubernetes, Python, or AI, or just connect, you can find me on LinkedIn or drop me an email.',
+      title: 'Contact',
+      subtitle: 'You can reach me on LinkedIn, GitHub, or directly via email.',
       copyEmail: 'Copy email',
       copied: 'Copied to clipboard',
-      tagline: 'Built with React, TypeScript & GitHub Actions · This is the way.',
+      tagline: 'React · TypeScript · Tailwind CSS · GitHub Pages',
     },
   },
 };

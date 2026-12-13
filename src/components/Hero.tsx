@@ -107,7 +107,7 @@ export function Hero({ hero }: HeroProps) {
           </div>
 
           <div className="lg:col-span-5">
-            <SystemOverviewCard tabs={hero.systemTabs} />
+            <SystemOverviewCard title={hero.summaryCardTitle} items={hero.summaryItems} />
           </div>
         </div>
       </div>
