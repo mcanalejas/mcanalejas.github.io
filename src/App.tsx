@@ -4,7 +4,7 @@ import { Expertise } from './components/Expertise';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
-import { Projects } from './components/Projects';
+import { OffDuty } from './components/OffDuty';
 import { StackAndCerts } from './components/StackAndCerts';
 import { PROFILE_CONTENT, type Language } from './data/profile';
 
@@ -59,7 +59,7 @@ export function App() {
         <Expertise expertise={content.expertise} />
         <Experience experience={content.experience} />
         <StackAndCerts stack={content.stack} />
-        <Projects projects={content.projects} />
+        <OffDuty offDuty={content.offDuty} />
       </main>
       <Footer footer={content.footer} />
     </div>

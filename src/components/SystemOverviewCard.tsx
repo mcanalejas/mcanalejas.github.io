@@ -38,7 +38,7 @@ export function SystemOverviewCard({ tabs }: SystemOverviewCardProps) {
       <div
         role="tablist"
         aria-label="Engineering domains"
-        className="flex gap-1 border-b border-slate-200/80 bg-slate-50/80 px-3 py-2 dark:border-white/10 dark:bg-slate-950/40"
+        className="flex flex-wrap gap-1 border-b border-slate-200/80 bg-slate-50/80 px-3 py-2 dark:border-white/10 dark:bg-slate-950/40"
       >
         {tabs.map((tab) => {
           const isActive = tab.id === current.id;

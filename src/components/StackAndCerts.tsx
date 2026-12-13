@@ -78,15 +78,34 @@ export function StackAndCerts({ stack }: StackAndCertsProps) {
               {stack.education.items.map((edu) => (
                 <div
                   key={edu.degree}
-                  className="flex flex-col justify-between gap-1 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-baseline"
+                  className="flex flex-col justify-between gap-1 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-start"
                 >
-                  <div>
+                  <div className="space-y-1">
                     <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                       {edu.degree}
                     </div>
                     <div className="text-xs text-slate-600 dark:text-slate-400">{edu.school}</div>
+                    {edu.note && (
+                      <div className="pt-1 text-xs text-slate-600 dark:text-slate-400">
+                        <span>{edu.note}</span>
+                        {edu.link && (
+                          <>
+                            {' · '}
+                            <a
+                              href={edu.link.href}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-0.5 font-medium text-sky-600 transition hover:text-sky-500 dark:text-sky-400 dark:hover:text-sky-300"
+                            >
+                              {edu.link.label}
+                              <ArrowUpRight className="h-3 w-3" />
+                            </a>
+                          </>
+                        )}
+                      </div>
+                    )}
                   </div>
-                  <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
+                  <span className="shrink-0 font-mono text-xs text-slate-500 dark:text-slate-400">
                     {edu.period}
                   </span>
                 </div>

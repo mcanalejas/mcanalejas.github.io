@@ -20,17 +20,19 @@ export interface ExpertiseItem {
   icon: 'network' | 'terminal' | 'cloud' | 'sparkles';
 }
 
-export interface ProjectItem {
-  title: string;
-  badge: string;
-  description: string;
-  tags: string[];
-  href?: string;
-  linkLabel?: string;
+export interface EducationItem {
+  degree: string;
+  school: string;
+  period: string;
+  note?: string;
+  link?: {
+    label: string;
+    href: string;
+  };
 }
 
 export interface SystemTab {
-  id: 'k8s' | 'python' | 'telecom';
+  id: 'k8s' | 'python' | 'telecom' | 'offduty';
   label: string;
   title: string;
   status: string;
@@ -38,12 +40,44 @@ export interface SystemTab {
   footerNote: string;
 }
 
+export interface OffDutyContent {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  minecraft: {
+    badge: string;
+    title: string;
+    description: string;
+    prompt: string;
+    hitsLeft: (remaining: number) => string;
+    mined: string;
+    reset: string;
+  };
+  marvel: {
+    badge: string;
+    title: string;
+    description: string;
+    snapButton: string;
+    snappedText: string;
+    restoredText: string;
+  };
+  padel: {
+    badge: string;
+    title: string;
+    description: string;
+    weekdayLabel: string;
+    weekendLabel: string;
+    weekdayStatus: string;
+    weekendStatus: string;
+  };
+}
+
 export interface ProfileContent {
   nav: {
     expertise: string;
     experience: string;
     stack: string;
-    projects: string;
+    offDuty: string;
     contact: string;
   };
   hero: {
@@ -86,15 +120,10 @@ export interface ProfileContent {
     };
     education: {
       title: string;
-      items: { degree: string; school: string; period: string }[];
+      items: EducationItem[];
     };
   };
-  projects: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    items: ProjectItem[];
-  };
+  offDuty: OffDutyContent;
   footer: {
     eyebrow: string;
     title: string;
@@ -112,32 +141,31 @@ export const LINKS = {
   credlyAz900:
     'https://www.credly.com/badges/632e4421-cb4f-40df-a439-6d159b1124f8/linked_in_profile',
   tfgRepo: 'https://github.com/mcanalejas/tfg-webapp-js',
-  lurklootPr: 'https://github.com/jamezrin/lurkloot/pull/1303',
 };
 
 export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
   es: {
     nav: {
-      expertise: 'Especialidades',
+      expertise: 'Qué hago',
       experience: 'Experiencia',
-      stack: 'Stack & Certs',
-      projects: 'Proyectos',
+      stack: 'Stack & Estudios',
+      offDuty: 'Fuera del teclado',
       contact: 'Contacto',
     },
     hero: {
       status: 'Madrid, España · Remoto',
       eyebrow: 'Software Engineer · Automation, Cloud & Telecom',
       headline: 'Miguel Canalejas de la Cruz',
-      subheadline: 'Automatización, Kubernetes multi-clúster e ingeniería de testing en sistemas críticos.',
+      subheadline: 'Automatización, Kubernetes multi-clúster y testing en sistemas críticos.',
       summary:
-        'Más de 5 años desarrollando software en Python y Java para automatizar procesos operativos, validar redes Core 4G/5G y operar entornos cloud con Kubernetes, Helm y CI/CD, integrando asistentes de IA y flujos con subagentes en el día a día.',
+        'Llevo más de 5 años desarrollando en Python y Java, montando automatizaciones, validando redes Core 4G/5G y peleándome a gusto con Kubernetes, Helm y CI/CD. En mi día a día también integro asistentes de IA y flujos con subagentes para currar más rápido y mejor.',
       ctaLinkedIn: 'LinkedIn',
       ctaGitHub: 'GitHub',
       ctaCopyEmail: 'Copiar email',
       ctaCopied: 'Email copiado',
       metrics: [
-        { value: '5+ años', label: 'Experiencia en ingeniería' },
-        { value: '4G / 5G', label: 'Automatización Core Network' },
+        { value: '5+ años', label: 'Experiencia en tech' },
+        { value: '4G / 5G', label: 'Core Network & Testing' },
         { value: 'AZ-900', label: 'Microsoft Azure Certified' },
       ],
       systemTabs: [
@@ -163,9 +191,9 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
             { key: 'engine', value: 'Python CLI & workflow orchestrators', accent: 'sky' },
             { key: 'runbooks', value: 'Doc-driven procedure parser → autonomous exec', accent: 'emerald' },
             { key: 'ai-workflows', value: 'AI assistants + subagents for dev & troubleshooting' },
-            { key: 'impact', value: 'Reducción drástica de tareas operativas manuales' },
+            { key: 'impact', value: 'Menos tareas manuales repetitivas, más foco en ingeniería' },
           ],
-          footerNote: 'Conversión de documentación técnica en ejecución fiable y repetible.',
+          footerNote: 'Convertir documentación técnica en ejecución fiable y repetible.',
         },
         {
           id: 'telecom',
@@ -180,13 +208,26 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
           ],
           footerNote: 'Cobertura automatizada sobre componentes críticos en condiciones de alta exigencia.',
         },
+        {
+          id: 'offduty',
+          label: 'off-duty',
+          title: 'Cuando cierro el portátil',
+          status: 'AFK · RECHARGING',
+          lines: [
+            { key: 'gaming', value: 'Minecraft (redstone, survival y construir sin prisa)', accent: 'emerald' },
+            { key: 'fandom', value: 'Marvel / MCU & Star Wars (equipo Mando)', accent: 'sky' },
+            { key: 'sport', value: 'Pádel por Madrid para desconectar del teclado', accent: 'amber' },
+            { key: 'vibe', value: 'Sin humo · Curiosidad técnica y buen rollo' },
+          ],
+          footerNote: 'Al final, montar pipelines de CI/CD no es tan distinto a hacer una granja de redstone.',
+        },
       ],
     },
     expertise: {
-      eyebrow: '01 // Capacidades',
-      title: 'En qué aporto valor',
+      eyebrow: '01 // Qué hago',
+      title: 'Mi día a día en ingeniería',
       subtitle:
-        'Un enfoque pragmático centrado en fiabilidad, automatización y reducir fricción operativa en sistemas complejos.',
+        'Me muevo cómodo entre automatizar tareas pesadas, levantar entornos cloud y asegurar que lo crítico aguanta cuando toca.',
       items: [
         {
           id: 'core-network',
@@ -203,7 +244,7 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
           icon: 'terminal',
           title: 'Python Tooling & Ops Autónomas',
           description:
-            'Diseño de herramientas internas en Python que automatizan procesos operativos, incluyendo intérpretes capaces de leer procedimientos técnicos y ejecutarlos de forma autónoma.',
+            'Diseño de herramientas internas en Python para automatizar procesos operativos, incluyendo soluciones capaces de interpretar documentación técnica y ejecutarla de forma autónoma.',
           tags: ['Python', 'CLI Tooling', 'Automation', 'Linux'],
         },
         {
@@ -221,15 +262,15 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
           icon: 'sparkles',
           title: 'Ingeniería Asistida por IA',
           description:
-            'Integración práctica de asistentes de IA y arquitecturas basadas en subagentes dentro del ciclo de desarrollo para acelerar entregas, troubleshooting y automatización.',
+            'Uso diario de asistentes de IA y flujos basados en subagentes dentro del ciclo de desarrollo para acelerar entregas, mejorar el troubleshooting y automatizar tareas de ingeniería.',
           tags: ['AI Workflows', 'Subagents', 'Copilot', 'DevEx'],
         },
       ],
     },
     experience: {
       eyebrow: '02 // Trayectoria',
-      title: 'Experiencia profesional',
-      subtitle: 'Evolución desde desarrollo web full-stack hasta ingeniería de automatización, cloud y telecomunicaciones.',
+      title: 'Dónde he trabajado',
+      subtitle: 'Desde mis inicios en desarrollo web hasta automatización, entornos cloud y telecomunicaciones.',
       currentLabel: 'Actualidad',
       items: [
         {
@@ -283,9 +324,9 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
       ],
     },
     stack: {
-      eyebrow: '03 // Stack & Credenciales',
-      title: 'Tecnologías, certificaciones y formación',
-      subtitle: 'Herramientas con las que trabajo habitualmente en producción y base técnica reglada.',
+      eyebrow: '03 // Stack & Estudios',
+      title: 'Tecnologías, certificación y formación',
+      subtitle: 'Las herramientas con las que trabajo habitualmente y mi formación técnica.',
       categories: [
         {
           name: 'Lenguajes',
@@ -318,6 +359,11 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
             degree: 'CFGS · Desarrollo de Aplicaciones Multiplataforma (DAM)',
             school: 'IES Francisco de Goya',
             period: '2018 – 2020',
+            note: 'TFG (Nota: 10) — Webapp de gestión de asistencia en React y Node.js',
+            link: {
+              label: 'Ver TFG en GitHub',
+              href: LINKS.tfgRepo,
+            },
           },
           {
             degree: 'CFGM · Sistemas Microinformáticos y Redes (SMR)',
@@ -327,57 +373,58 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
         ],
       },
     },
-    projects: {
-      eyebrow: '04 // Código & Proyectos',
-      title: 'Proyectos públicos y contexto',
+    offDuty: {
+      eyebrow: '04 // Fuera del teclado',
+      title: 'No todo es YAML y terminales',
       subtitle:
-        'Gran parte de mi trabajo actual se desarrolla en entornos enterprise privados, complementado con contribuciones puntuales y proyectos propios.',
-      items: [
-        {
-          title: 'Contribución OSS · lurkloot',
-          badge: 'Open Source · TypeScript',
-          description:
-            'Pull Request #1303 (fix(shared): report the next relevant reward blocker) mejorando la lógica de detección y reporte de bloqueos en una herramienta TypeScript / Docker.',
-          tags: ['TypeScript', 'Docker', 'Open Source', 'PR #1303'],
-          href: LINKS.lurklootPr,
-          linkLabel: 'Ver Pull Request',
-        },
-        {
-          title: 'Plataforma de Gestión de Asistencia (TFG)',
-          badge: 'Nota 10 · Full-Stack',
-          description:
-            'Proyecto de fin de grado para la gestión de faltas de asistencia en centros educativos, diseñado para profesorado y alumnado con arquitectura React en frontend y Node.js en backend.',
-          tags: ['React', 'Node.js', 'JavaScript', 'Full-Stack'],
-          href: LINKS.tfgRepo,
-          linkLabel: 'Ver repositorio',
-        },
-        {
-          title: 'Ingeniería Enterprise & Telecom (Privado)',
-          badge: 'Capgemini · Telefónica',
-          description:
-            'Tooling autónomo en Python, automatización de Core Network 4G/5G en Java y despliegues multi-clúster en Kubernetes/Helm bajo NDA. Si quieres comentar arquitectura o colaboraciones, escríbeme.',
-          tags: ['Python', 'Java', 'Kubernetes', 'Helm', 'CI/CD'],
-          href: LINKS.linkedin,
-          linkLabel: 'Conectar en LinkedIn',
-        },
-      ],
+        'Un poco de lo que me gusta cuando apago el monitor (y alguna pequeña chorradilla interactiva para que no sea todo tan serio).',
+      minecraft: {
+        badge: 'Gaming · Sandbox',
+        title: 'Minecraft',
+        description:
+          'Fan de perder la noción del tiempo en survival y cacharrear con redstone. Al final, automatizar procesos en Python no es tan distinto.',
+        prompt: 'Pica el bloque (3 clics)',
+        hitsLeft: (remaining) =>
+          remaining === 1 ? '¡1 toque más!' : `Quedan ${remaining} toques...`,
+        mined: '💎 ¡Diamante encontrado! +7 XP',
+        reset: 'Poner otro bloque',
+      },
+      marvel: {
+        badge: 'Cine & Cómics',
+        title: 'Marvel',
+        description:
+          'Muy fan del MCU y de las buenas historias de superhéroes (y sí, el avatar de GitHub delata que también cae algo de Star Wars).',
+        snapButton: 'Chasquido',
+        snappedText: 'Mr. Stark, I don’t feel so good...',
+        restoredText: 'I can do this all day.',
+      },
+      padel: {
+        badge: 'Deporte · Madrid',
+        title: 'Pádel',
+        description:
+          'Mi mejor forma de desconectar después de pasar el día delante de la pantalla: pista, buen partido y unas risas con amigos.',
+        weekdayLabel: 'Entre semana',
+        weekendLabel: 'Modo finde',
+        weekdayStatus: 'Teclado, K8s y café',
+        weekendStatus: 'Pista reservada · Bandeja y víbora',
+      },
     },
     footer: {
       eyebrow: '05 // Contacto',
-      title: '¿Hablamos de automatización, cloud o nuevos retos?',
+      title: '¿Te pasas a saludar?',
       subtitle:
-        'Siempre abierto a conectar con otros ingenieros, compartir ideas sobre Kubernetes, Python, testing o flujos con IA.',
+        'Si quieres conectar, charlar sobre Kubernetes, Python, IA o simplemente cotillear un rato, me encuentras fácil por LinkedIn o por correo.',
       copyEmail: 'Copiar email',
       copied: 'Copiado al portapapeles',
-      tagline: 'Construido con React, TypeScript & GitHub Actions · This is the way.',
+      tagline: 'Hecho con React, TypeScript y GitHub Actions · This is the way.',
     },
   },
   en: {
     nav: {
-      expertise: 'Expertise',
+      expertise: 'What I do',
       experience: 'Experience',
-      stack: 'Stack & Certs',
-      projects: 'Projects',
+      stack: 'Stack & Education',
+      offDuty: 'Off the clock',
       contact: 'Contact',
     },
     hero: {
@@ -386,14 +433,14 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
       headline: 'Miguel Canalejas de la Cruz',
       subheadline: 'Automation, multi-cluster Kubernetes, and test engineering for mission-critical systems.',
       summary:
-        '5+ years building software with Python and Java to automate operational workflows, validate 4G/5G Core Networks, and run cloud workloads on Kubernetes, Helm, and CI/CD—actively integrating AI assistants and subagent workflows into daily engineering.',
+        '5+ years building software with Python and Java—automating operational workflows, validating 4G/5G Core Networks, and running cloud workloads on Kubernetes, Helm, and CI/CD. I also use AI assistants and subagent workflows daily to ship faster and troubleshoot smarter.',
       ctaLinkedIn: 'LinkedIn',
       ctaGitHub: 'GitHub',
       ctaCopyEmail: 'Copy email',
       ctaCopied: 'Email copied',
       metrics: [
-        { value: '5+ years', label: 'Engineering experience' },
-        { value: '4G / 5G', label: 'Core Network automation' },
+        { value: '5+ years', label: 'Tech experience' },
+        { value: '4G / 5G', label: 'Core Network & Testing' },
         { value: 'AZ-900', label: 'Microsoft Azure Certified' },
       ],
       systemTabs: [
@@ -419,7 +466,7 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
             { key: 'engine', value: 'Python CLI & workflow orchestrators', accent: 'sky' },
             { key: 'runbooks', value: 'Doc-driven procedure parser → autonomous exec', accent: 'emerald' },
             { key: 'ai-workflows', value: 'AI assistants + subagents for dev & troubleshooting' },
-            { key: 'impact', value: 'Significant reduction in repetitive manual operations' },
+            { key: 'impact', value: 'Less repetitive manual work, more focus on engineering' },
           ],
           footerNote: 'Turning technical documentation into reliable, repeatable automated runs.',
         },
@@ -436,13 +483,26 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
           ],
           footerNote: 'Automated coverage on critical network components under demanding conditions.',
         },
+        {
+          id: 'offduty',
+          label: 'off-duty',
+          title: 'When the laptop closes',
+          status: 'AFK · RECHARGING',
+          lines: [
+            { key: 'gaming', value: 'Minecraft (redstone, survival & unhurried building)', accent: 'emerald' },
+            { key: 'fandom', value: 'Marvel / MCU & Star Wars (Team Mando)', accent: 'sky' },
+            { key: 'sport', value: 'Padel in Madrid to unplug from the screen', accent: 'amber' },
+            { key: 'vibe', value: 'No fluff · Curious builder & good energy' },
+          ],
+          footerNote: 'Honestly, wiring CI/CD pipelines feels pretty close to building a redstone farm.',
+        },
       ],
     },
     expertise: {
-      eyebrow: '01 // Capabilities',
-      title: 'Where I add value',
+      eyebrow: '01 // What I do',
+      title: 'Day-to-day engineering',
       subtitle:
-        'A pragmatic engineering focus on reliability, automation, and removing operational friction in complex systems.',
+        'Most at home automating tedious ops, running cloud-native setups, and making sure critical systems hold up under pressure.',
       items: [
         {
           id: 'core-network',
@@ -484,8 +544,8 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
     },
     experience: {
       eyebrow: '02 // Career',
-      title: 'Professional experience',
-      subtitle: 'Progression from full-stack web development into automation, cloud-native infrastructure, and telecom.',
+      title: 'Where I’ve worked',
+      subtitle: 'From web development early on into automation, cloud infrastructure, and telecom engineering.',
       currentLabel: 'Present',
       items: [
         {
@@ -539,9 +599,9 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
       ],
     },
     stack: {
-      eyebrow: '03 // Stack & Credentials',
-      title: 'Technologies, certifications & education',
-      subtitle: 'Core tools used in production environments alongside verified credentials.',
+      eyebrow: '03 // Stack & Education',
+      title: 'Technologies, certification & education',
+      subtitle: 'The tools I work with regularly alongside my technical background.',
       categories: [
         {
           name: 'Languages',
@@ -574,6 +634,11 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
             degree: 'Higher Technician in Multiplatform Application Development (DAM)',
             school: 'IES Francisco de Goya',
             period: '2018 – 2020',
+            note: 'Capstone Project (Grade: 10/10) — Attendance web app in React & Node.js',
+            link: {
+              label: 'View capstone on GitHub',
+              href: LINKS.tfgRepo,
+            },
           },
           {
             degree: 'Technician in Microcomputer Systems and Networks (SMR)',
@@ -583,46 +648,47 @@ export const PROFILE_CONTENT: Record<Language, ProfileContent> = {
         ],
       },
     },
-    projects: {
-      eyebrow: '04 // Code & Projects',
-      title: 'Public projects & enterprise context',
+    offDuty: {
+      eyebrow: '04 // Off the clock',
+      title: 'Not everything is YAML and terminals',
       subtitle:
-        'Most of my day-to-day engineering happens in private enterprise repos, complemented by open-source contributions and personal work.',
-      items: [
-        {
-          title: 'OSS Contribution · lurkloot',
-          badge: 'Open Source · TypeScript',
-          description:
-            'Pull Request #1303 (fix(shared): report the next relevant reward blocker), improving blocker detection and reporting in a TypeScript & Docker automation tool.',
-          tags: ['TypeScript', 'Docker', 'Open Source', 'PR #1303'],
-          href: LINKS.lurklootPr,
-          linkLabel: 'View Pull Request',
-        },
-        {
-          title: 'School Attendance Platform (Capstone)',
-          badge: 'Grade 10/10 · Full-Stack',
-          description:
-            'Final degree project for managing student attendance for teachers and students, built with a React frontend and Node.js backend.',
-          tags: ['React', 'Node.js', 'JavaScript', 'Full-Stack'],
-          href: LINKS.tfgRepo,
-          linkLabel: 'View repository',
-        },
-        {
-          title: 'Enterprise & Telecom Engineering (Private)',
-          badge: 'Capgemini · Telefónica',
-          description:
-            'Autonomous Python tooling, Java 4G/5G Core Network test automation, and multi-cluster Kubernetes/Helm deployments under NDA. Happy to discuss architecture on LinkedIn.',
-          tags: ['Python', 'Java', 'Kubernetes', 'Helm', 'CI/CD'],
-          href: LINKS.linkedin,
-          linkLabel: 'Connect on LinkedIn',
-        },
-      ],
+        'A few things I enjoy when the screen goes off—plus a couple of small interactive easter eggs just for fun.',
+      minecraft: {
+        badge: 'Gaming · Sandbox',
+        title: 'Minecraft',
+        description:
+          'Big fan of losing track of time in survival worlds and tinkering with redstone. Automating workflows in Python honestly feels pretty similar.',
+        prompt: 'Mine the block (3 clicks)',
+        hitsLeft: (remaining) =>
+          remaining === 1 ? '1 hit left!' : `${remaining} hits left...`,
+        mined: '💎 Diamond found! +7 XP',
+        reset: 'Place another block',
+      },
+      marvel: {
+        badge: 'Movies & Comics',
+        title: 'Marvel',
+        description:
+          'Long-time MCU and superhero fan (and yes, my GitHub avatar gives away a soft spot for Star Wars too).',
+        snapButton: 'Snap',
+        snappedText: 'Mr. Stark, I don’t feel so good...',
+        restoredText: 'I can do this all day.',
+      },
+      padel: {
+        badge: 'Sport · Madrid',
+        title: 'Padel',
+        description:
+          'My favorite way to unplug after a full day at the keyboard: court time, a good match, and laughs with friends.',
+        weekdayLabel: 'Weekdays',
+        weekendLabel: 'Weekend mode',
+        weekdayStatus: 'Keyboard, K8s & coffee',
+        weekendStatus: 'Court booked · Ready to play',
+      },
     },
     footer: {
       eyebrow: '05 // Contact',
-      title: "Let's talk automation, cloud, or new challenges",
+      title: 'Feel free to say hi',
       subtitle:
-        'Always open to connecting with fellow engineers to exchange ideas on Kubernetes, Python, test automation, or AI workflows.',
+        'If you stopped by to check out my background, chat about Kubernetes, Python, or AI, or just connect, you can find me on LinkedIn or drop me an email.',
       copyEmail: 'Copy email',
       copied: 'Copied to clipboard',
       tagline: 'Built with React, TypeScript & GitHub Actions · This is the way.',

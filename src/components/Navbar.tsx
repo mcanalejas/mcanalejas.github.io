@@ -17,7 +17,7 @@ export function Navbar({ lang, onToggleLang, theme, onToggleTheme, nav }: Navbar
     { href: '#expertise', label: nav.expertise },
     { href: '#experience', label: nav.experience },
     { href: '#stack', label: nav.stack },
-    { href: '#projects', label: nav.projects },
+    { href: '#off-duty', label: nav.offDuty },
     { href: '#contact', label: nav.contact },
   ];
 
